@@ -4,6 +4,10 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HotCherryPie/configs.js.git"
+  },
   "engines": {
     "node": ">=24.14.1"
   },
@@ -26,11 +30,10 @@
   "scripts": {},
   "dependencies": {},
   "devDependencies": {
-    "@(67)/configs.js": "github:HotCherryPie/configs.js#v0.0.0-alpha-22",
-    "@types/node": "~24.13.2",
+    "@(67)/configs.js": "github:HotCherryPie/configs.js#v0.0.0-alpha-25",
+    "@types/node": "~26.1.2",
     "eslint": "~10.6.0",
-    "prettier": "~3.9.4",
+    "prettier": "~3.9.6",
     "typescript": "~6.0.3"
-  },
-  "peerDependencies": {}
+  }
 }

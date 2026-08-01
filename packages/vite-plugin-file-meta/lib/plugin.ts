@@ -1,5 +1,4 @@
 /* eslint-disable unicorn/no-this-outside-of-class */
-import * as glCodeowners from '@gitlab/codeowners';
 import path from 'pathe';
 import type { Plugin } from 'vite';
 import { normalizePath } from 'vite';
@@ -10,10 +9,31 @@ const RESOLVED_MODULE_ID = `\0${MODULE_ID}`;
 // eslint-disable-next-line sonar/super-linear-regex
 const removeQueryAndHashFromPath = (it: string) => it.replace(/[?#].*$/, '');
 
+const requireOptional = (() => {
+  const customRequire = globalThis.process
+    .getBuiltinModule('module')
+    .createRequire(import.meta.url);
+
+  // eslint-disable-next-line ts/no-unnecessary-type-parameters
+  return <T>(name: string): T | undefined => {
+    try {
+      // eslint-disable-next-line ts/no-unsafe-return
+      return customRequire(name);
+    } catch {
+      return undefined;
+    }
+  };
+})();
+
 // https://vite.dev/guide/api-plugin#virtual-modules-convention
 export const plugin: () => Promise<Plugin> = async () => {
   const cwd = normalizePath(process.cwd());
-  const codeowners = await glCodeowners.parse(
+
+  const glCodeowners =
+    // eslint-disable-next-line ts/consistent-type-imports
+    requireOptional<typeof import('@gitlab/codeowners')>('@gitlab/codeowners');
+
+  const codeowners = await glCodeowners?.parse(
     path.resolve(cwd, '.gitlab/CODEOWNERS'),
   );
 
@@ -52,7 +72,7 @@ export const plugin: () => Promise<Plugin> = async () => {
       }
 
       const locationRelativeToCwd = filepath.replace(`${cwd}/`, '');
-      const owners = codeowners.getOwners(locationRelativeToCwd);
+      const owners = codeowners?.getOwners(locationRelativeToCwd) ?? [];
 
       const dirpath = path.dirname(filepath);
       const filename = path.basename(filepath);

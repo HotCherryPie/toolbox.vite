@@ -3,6 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HotCherryPie/configs.js.git",
+    "directory": "packages/vite-plugin-vue-svg"
+  },
   "engines": {
     "node": ">=24.14.1"
   },

@@ -3,6 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HotCherryPie/configs.js.git",
+    "directory": "packages/vite-plugin-file-meta"
+  },
   "engines": {
     "node": ">=24.14.1"
   },
@@ -10,16 +15,20 @@
     "./*": "./lib/*"
   },
   "dependencies": {
-    "@gitlab/codeowners": "~0.2.7",
     "pathe": "~2.0.3"
   },
   "devDependencies": {
+    "@gitlab/codeowners": "~0.2.7",
     "vite": "~8.1.0"
   },
   "peerDependencies": {
+    "@gitlab/codeowners": "~0.2.7",
     "vite": ">=8.1.0"
   },
   "peerDependenciesMeta": {
+    "@gitlab/codeowners": {
+      "optional": true
+    },
     "vite": {
       "optional": true
     }
