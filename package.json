@@ -24,11 +24,11 @@
     }
   },
   "workspaces": [
-    "packages/*"
-  ],
-  "files": [
     "packages/*",
     "playgrounds/*"
+  ],
+  "files": [
+    "packages/*"
   ],
   "scripts": {},
   "dependencies": {},
