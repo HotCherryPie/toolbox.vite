@@ -27,7 +27,8 @@
     "packages/*"
   ],
   "files": [
-    "packages/*"
+    "packages/*",
+    "playgrounds/*"
   ],
   "scripts": {},
   "dependencies": {},
