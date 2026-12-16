@@ -17,6 +17,7 @@ const getBranch = () =>
       'git rev-parse --abbrev-ref HEAD',
       (error, stdout) => {
         if (error) {
+          // eslint-disable-next-line ts/prefer-promise-reject-errors -- it is an Error
           reject(error);
           return;
         }

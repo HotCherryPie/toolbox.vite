@@ -42,7 +42,7 @@ export const plugin: () => Promise<Plugin> = async () => {
     enforce: 'pre',
 
     resolveId(source, importer) {
-      if (source !== MODULE_ID) return; // null
+      if (source !== MODULE_ID) return;
 
       if (!importer) {
         this.error(`"${MODULE_ID}" must be imported from a real file.`);
